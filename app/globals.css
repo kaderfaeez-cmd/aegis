@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+/* ----------------------------------------------------------------------------
+   Aegis — code-review dark theme. Near-black with a guardian-green accent.
+---------------------------------------------------------------------------- */
+@theme {
+  --color-bg: #070a09;
+  --color-surface: #0d1210;
+  --color-surface-2: #121a16;
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-border-strong: rgba(255, 255, 255, 0.16);
+
+  --color-ink: #e9efec;
+  --color-ink-2: #b2bdb7;
+  --color-muted: #7d8a83;
+  --color-faint: #57645d;
+
+  --color-green: #4ade80;
+  --color-green-deep: #22c55e;
+  --color-cyan: #38bdf8;
+  --color-amber: #fbbf24;
+  --color-orange: #fb923c;
+  --color-red: #f87171;
+  --color-violet: #a78bfa;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, "SF Mono", Menlo, monospace;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html { color-scheme: dark; }
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  background-image: radial-gradient(55% 45% at 50% -10%, rgba(74, 222, 128, 0.09), transparent 70%);
+}
+
+::selection { background: var(--color-green); color: #07100b; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 9999px; }
+
+@layer utilities {
+  .panel {
+    background: linear-gradient(180deg, var(--color-surface), var(--color-surface-2));
+    border: 1px solid var(--color-border);
+    border-radius: 0.9rem;
+  }
+  .label {
+    font-size: 0.625rem; font-weight: 600; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--color-faint); font-family: var(--font-mono);
+  }
+  .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+}
+
+@media (prefers-reduced-motion: reduce) { * { animation-duration: 0.001ms !important; } }
